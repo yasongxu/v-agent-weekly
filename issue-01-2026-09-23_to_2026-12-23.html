@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>AI Agent 调研周报 第1期</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --ink: #1a1a1a;
+        --body: #3d3d3d;
+        --muted: #8a8a8a;
+        --line: #e6e6e6;
+        --accent: #1f5fa8;
+        --section: #111111;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #161616;
+          --ink: #f0f0f0;
+          --body: #c9c9c9;
+          --muted: #8a8a8a;
+          --line: #2e2e2e;
+          --accent: #7db3e8;
+          --section: #f0f0f0;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--body);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .page {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 28px 20px 36px;
+      }
+      header { padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+      h1 {
+        margin: 0;
+        font-size: 26px;
+        line-height: 1.3;
+        font-weight: 700;
+        color: var(--ink);
+        letter-spacing: 0.01em;
+      }
+      .issue {
+        margin: 6px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      section { margin-top: 26px; }
+      h2 {
+        margin: 0 0 4px;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--section);
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--line);
+      }
+      ol.items {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        counter-reset: item;
+      }
+      li.item {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      li.item:last-child { border-bottom: none; }
+      .item-title {
+        margin: 0;
+        font-size: 15.5px;
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 1.5;
+      }
+      .item-num {
+        color: var(--muted);
+        font-weight: 600;
+        margin-right: 6px;
+      }
+      .item-desc { margin: 3px 0 0; font-size: 14.5px; }
+      .item-link { margin: 4px 0 0; font-size: 13px; }
+      .item-link a {
+        color: var(--accent);
+        text-decoration: none;
+        word-break: break-all;
+        display: inline-block;
+        padding: 2px 0;
+        min-height: 32px;
+        line-height: 28px;
+      }
+      .item-link a:hover { text-decoration: underline; }
+      .empty { color: var(--muted); }
+      @media (max-width: 420px) {
+        .page { padding: 22px 16px 30px; }
+        h1 { font-size: 23px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <h1>AI Agent 调研周报</h1>
+        <p class="issue">第 1 期：2026-12-23 · 时间范围：2026.09.23 – 2026.12.23</p>
+      </header>
+
+      <section>
+        <h2>生产实践</h2>
+        <ol class="items">
+          <li class="item">
+            <p class="item-title"><span class="item-num">1.</span>AWS DevOps Agent（已更名 Ops Agent）诊断 EKS 控制面 429 限流</p>
+            <p class="item-desc">AWS 容器博客 2026-12 更新的实操文：用一个失控的控制器把 EKS API server 打到 429 限流、APF 席位耗尽，agent 关联 CloudWatch 审计日志和限流模式，定位到肇事的工作负载并给出修复建议。</p>
+            <p class="item-link"><a href="https://aws.amazon.com/blogs/containers/diagnose-kubernetes-control-plane-performance-issues-with-aws-devops-agent/" target="_blank" rel="noopener">aws.amazon.com</a></p>
+          </li>
+          <li class="item">
+            <p class="item-title"><span class="item-num">2.</span>Datadog Bits AI SRE 转为能自己修复</p>
+            <p class="item-desc">2026-12-01 Bits Autonomous Operations GA：告警分诊、查根因、按团队设的护栏自动修复，没设护栏的动作不执行。官方口径：平均一次调查 2 分钟、2.5 美元，用自研模型 Scout 1.0。</p>
+            <p class="item-link"><a href="https://www.datadoghq.com/blog/bits-ai-autonomous-ops/" target="_blank" rel="noopener">datadoghq.com</a></p>
+          </li>
+          <li class="item">
+            <p class="item-title"><span class="item-num">3.</span>火山引擎 VKE 智能运维 Agent（邀测）</p>
+            <p class="item-desc">在 VKE 控制台用自然语言查集群、节点、Pod 和工作负载故障，一次诊断汇总配置、状态、事件和日志，给证据、结论和建议，也能生成 K8s YAML。公测期每个账号每天 1000 万 Token 额度。</p>
+            <p class="item-link"><a href="https://docs.volcengine.com/docs/vke/what-is-vke-agent?lang=zh" target="_blank" rel="noopener">docs.volcengine.com</a></p>
+          </li>
+          <li class="item">
+            <p class="item-title"><span class="item-num">4.</span>HolmesGPT 发到 0.47.0（2026-11-22）</p>
+            <p class="item-desc">CNCF Sandbox 项目。告警来了用 agent 循环查 Prometheus、Grafana、Datadog、K8s 等 30 多个工具集定位根因，结果可回写 PagerDuty、Jira。默认只读，写操作走单独的修复 MCP 且每次要人批准。</p>
+            <p class="item-link"><a href="https://andrew.ooo/answers/best-ai-tools-for-kubernetes-troubleshooting-2026/" target="_blank" rel="noopener">andrew.ooo</a></p>
+          </li>
+          <li class="item">
+            <p class="item-title"><span class="item-num">5.</span>K8sGPT 发到 v0.4.41（2026-10-20）</p>
+            <p class="item-desc">先用固定的 Go 分析器扫 Pod、Service、PVC、节点等问题，再让模型把结果讲成人话，本身只读、不改集群。新版加了 Bedrock 上的 Claude 4.5/5.x 模型支持；自 v0.4.14 起可加 serve --mcp 把分析器挂给通用 agent 用。</p>
+            <p class="item-link"><a href="https://www.ajayk.sh/blog/ai-kubernetes-troubleshooting-k8sgpt-holmesgpt-2026/" target="_blank" rel="noopener">ajayk.sh</a></p>
+          </li>
+          <li class="item">
+            <p class="item-title"><span class="item-num">6.</span>Azure SRE Agent 在 Ignite 2026 上一批新能力</p>
+            <p class="item-desc">2026-11 Ignite 发布：能进 Teams 群里当队友（有自己的 Entra Agent 身份）、内置 AWS 和 GCP 连接器跨云查故障、基于 A2A 协议向别的团队的 agent 提问、Container Apps 和 Grafana 里直接唤起，多数为 public preview。</p>
+            <p class="item-link"><a href="https://techcommunity.microsoft.com/blog/appsonazureblog/what%e2%80%99s-new-in-azure-sre-agent-at-microsoft-ignite-2026/4573607" target="_blank" rel="noopener">techcommunity.microsoft.com</a></p>
+          </li>
+          <li class="item">
+            <p class="item-title"><span class="item-num">7.</span>火山引擎 VKE 在 FORCE'26 提出双模编排</p>
+            <p class="item-desc">Agent Sandbox 是一个沙箱一个 Pod，配置继续写在 PodSpec 里；Agent Substrate 是多个 Actor 共享 Worker Pod，等待时用快照挂起、释放 CPU 和内存，恢复时再调度。</p>
+            <p class="item-link"><a href="https://juejin.cn/post/7720105079424450598" target="_blank" rel="noopener">juejin.cn</a></p>
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>模块进展</h2>
+        <ol class="items">
+          <li class="item">
+            <p class="item-title"><span class="item-num">1.</span>知识库：<span class="empty">空</span></p>
+          </li>
+          <li class="item">
+            <p class="item-title"><span class="item-num">2.</span>harness：Qoder Serverless Harness（阿里技术，2026-12-01）</p>
+            <p class="item-desc">日任务量 3 个月从十万级涨到 2000 多万后，Qoder 把 harness 做成无状态、沙箱按需拉起。会话启动 P99 低于 500 毫秒，沙箱成本降到常驻模式约 1%，同模型下任务评分高 15.7 分（均为原文口径）。</p>
+            <p class="item-link"><a href="https://r.slax.com/b/0c9b324b-34d3-4e9d-8d75-44fed6a67eb4" target="_blank" rel="noopener">r.slax.com</a></p>
+          </li>
+          <li class="item">
+            <p class="item-title"><span class="item-num">3.</span>多 agent 架构：Claude Managed Agents 扩平台（2026-11 至 12 月）</p>
+            <p class="item-desc">11-12 上自托管选项，12-01 上 Amazon Bedrock beta，12-09 API 加异步工具：工具可以先回报「运行中」、稍后回结果，Claude 同时继续做别的工作。</p>
+            <p class="item-link"><a href="https://www.contextstudios.ai/blog/anthropic-updates-december-2026-claude" target="_blank" rel="noopener">contextstudios.ai</a></p>
+          </li>
+          <li class="item">
+            <p class="item-title"><span class="item-num">4.</span>模型：Claude Opus 5.6 / Sonnet 5.6（2026-12-21）</p>
+            <p class="item-desc">价格和上代相同：Opus 输入 4 美元 / 输出 20 美元、Sonnet 输入 2 美元 / 输出 10 美元，每百万 Token。强项是软件工程和视觉推理（读密集图表、生成 3D 和仿真），Sonnet 5.6 成为免费版默认模型。</p>
+            <p class="item-link"><a href="https://www.macrumors.com/2026/12/21/anthropic-claude-opus-5-6/" target="_blank" rel="noopener">macrumors.com</a></p>
+          </li>
+          <li class="item">
+            <p class="item-title"><span class="item-num">5.</span>tool：BFCL 工具调用评测进了 2026 年 12 月的常用榜单</p>
+            <p class="item-desc">12 月还在看的 5 个 agent 评测里，BFCL 专门测工具调用，另 4 个是 SWE-bench Pro、Terminal-Bench、OSWorld 2.0、tau-bench。</p>
+            <p class="item-link"><a href="https://gravity.fast/blog/ai-agent-benchmarks-explained/" target="_blank" rel="noopener">gravity.fast</a></p>
+          </li>
+          <li class="item">
+            <p class="item-title"><span class="item-num">6.</span>MCP：11 月动态——发布节奏改半年一版，Events 和 Skills 进 beta</p>
+            <p class="item-desc">11 月没有新规范版本，现行还是 2026-07-28 版。11-11 维护者定下半年发一版的节奏，下版推到 2027-03-30；文件上传扩展还是实验阶段，Events 扩展和 Skills over MCP 进 beta；11-24 两周年口径：SDK 月下载超 7 亿次。</p>
+            <p class="item-link"><a href="https://mcptower.com/blog/whats-new-in-mcp-november-2026" target="_blank" rel="noopener">mcptower.com</a></p>
+          </li>
+          <li class="item">
+            <p class="item-title"><span class="item-num">7.</span>sandbox：Qoder 沙箱按需拉起 + 保活租约（2026-12-01）</p>
+            <p class="item-desc">创建会话时不分配容器，触发工具调用才拉起沙箱；执行完按集群水位决定回收，低谷留一段 Idle 保温，高峰直接 pause、只留云盘。后台进程要保活得向守护进程申请租约，默认 30 分钟、上限 2 小时，在途的同步操作和长连接由服务端自动续期。</p>
+            <p class="item-link"><a href="https://r.slax.com/b/0c9b324b-34d3-4e9d-8d75-44fed6a67eb4" target="_blank" rel="noopener">r.slax.com</a></p>
+          </li>
+          <li class="item">
+            <p class="item-title"><span class="item-num">8.</span>kagent：kagent 1.0（2026-11-09，1.0.1 于 11-11）</p>
+            <p class="item-desc">Agent 用 CRD 定义，拆成 AgentTemplate（模型、提示、工具）和 Harness（怎么跑），每个会话跑在 Substrate 的 Actor 上，gVisor 隔离。需要 K8s 1.37+。</p>
+            <p class="item-link"><a href="https://www.kagent.dev/docs/kagent/1.0.x/overview/what-is-kagent/" target="_blank" rel="noopener">kagent.dev</a></p>
+          </li>
+          <li class="item">
+            <p class="item-title"><span class="item-num">9.</span>Substrate：Agent Substrate 1.0 在 GKE GA 并捐给 CNCF Sandbox</p>
+            <p class="item-desc">状态和算力分开，空闲会话快照存起来，官方口径恢复低于 500 毫秒、密度 10 倍。后续扩展文称单集群 28 秒拉起 100 万个 RL 沙箱（官方口径）。</p>
+            <p class="item-link"><a href="https://cloud.google.com/blog/products/containers-kubernetes/open-infrastructure-for-autonomous-agents-comes-to-cncf" target="_blank" rel="noopener">cloud.google.com</a></p>
+          </li>
+          <li class="item">
+            <p class="item-title"><span class="item-num">10.</span>多租户：Qoder 用 LiteTopic 做会话级隔离（2026-12-01）</p>
+            <p class="item-desc">不用固定分区队列，改成 RocketMQ LiteTopic 按 Session 建轻量队列：会话内保序、跨会话隔离；再按租户公平消费，大客户的批量任务只在自己的配额里跑；某个队列被限流时只挂起它自己，延迟几十到几百毫秒重投，不进死信队列，也不堵别人。</p>
+            <p class="item-link"><a href="https://r.slax.com/b/0c9b324b-34d3-4e9d-8d75-44fed6a67eb4" target="_blank" rel="noopener">r.slax.com</a></p>
+          </li>
+          <li class="item">
+            <p class="item-title"><span class="item-num">11.</span>评测：Terminal-Bench 升到 4.1（2026-11-09）</p>
+            <p class="item-desc">66 个终端任务，榜单同时列分数、Token 和费用；2026-11-17 Copilot Fusion 以 71.2% 居首。SWE-bench Verified 已被 OpenAI 在 2026-02 停报，理由是测试有缺陷和训练污染。</p>
+            <p class="item-link"><a href="https://gravity.fast/blog/ai-agent-benchmarks-explained/" target="_blank" rel="noopener">gravity.fast</a></p>
+          </li>
+          <li class="item">
+            <p class="item-title"><span class="item-num">12.</span>安全：Datadog AI Guard GA（2026-11-30）</p>
+            <p class="item-desc">在 agent 运行时按策略拦不安全的动作，和 AI Control Plane 一起发。管的不只是 Datadog 自己的 Bits，也包括客户自建的 agent。</p>
+            <p class="item-link"><a href="https://www.datadoghq.com/newsroom/press-releases/datadog-makes-operations-fully-autonomous-with-new-bits-ai-capabilities-and-ai-control-plane/" target="_blank" rel="noopener">datadoghq.com</a></p>
+          </li>
+          <li class="item">
+            <p class="item-title"><span class="item-num">13.</span>观测：Datadog Insights for Agent Observability GA（2026-11-30）</p>
+            <p class="item-desc">自动分析线上 agent 行为、给按优先级排的修复建议，支持离线和在线验证。和 AI Gateway（模型接入和花费控制，limited availability）一起组成 AI Control Plane。</p>
+            <p class="item-link"><a href="https://www.datadoghq.com/newsroom/press-releases/datadog-makes-operations-fully-autonomous-with-new-bits-ai-capabilities-and-ai-control-plane/" target="_blank" rel="noopener">datadoghq.com</a></p>
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>前沿讨论</h2>
+        <ol class="items">
+          <li class="item">
+            <p class="item-title"><span class="item-num">1.</span>Lance Martin（Anthropic）谈给 harness「松绑」</p>
+            <p class="item-desc">2026-12-08 发在 claude.dev。他列了 harness 的常见反模式并逐个测了成本：每步都加审查模型，成本涨约 89%、准确率不涨；强制复核涨约 23%；强制派子 agent 涨约 55%。Claude Code 删掉 80% 以上的系统提示，编码评测没测出下降。但审批、权限、沙箱和硬性限额这类边界他说要留。（数字为 Anthropic 自测口径）</p>
+            <p class="item-link"><a href="https://brain.narwal.one/p/unhobbling-agent-harnesses-lance-martin" target="_blank" rel="noopener">brain.narwal.one</a></p>
+          </li>
+          <li class="item">
+            <p class="item-title"><span class="item-num">2.</span>Freehand 论文作者（微软研究院亚洲院、西安交大等）说 harness 该做减法</p>
+            <p class="item-desc">2026-12-01 的 arXiv 论文：只给模型一个 bash、一个它自己能改的记忆文件和一个计量表（上下文、Token、耗时），其余全让模型自己决定。在 5 个基准、3 个前沿模型共 11 个设置里全胜各家的第一方 harness，平均高 5.1 分、成本低约 49%（论文口径）；但换成弱模型，优势就没了。</p>
+            <p class="item-link"><a href="https://microsoft.github.io/FreeHand/?utm_source=ul123.com" target="_blank" rel="noopener">microsoft.github.io</a></p>
+          </li>
+          <li class="item">
+            <p class="item-title"><span class="item-num">3.</span>Simon Willison 提出「外部沙箱」模式</p>
+            <p class="item-desc">2026-11-17 他和 Prime Radiant 发了 external sandbox 模式：agent 本体待在沙箱外面，它要执行的代码全部发到一个独立沙箱里跑，沙箱带网络白名单代理和凭证替换，密钥不交给 agent。这样安全不依赖模型自己判断对错，Pi、Claude Code、Codex 都能配。</p>
+            <p class="item-link"><a href="http://simonwillison.net/tags/sandboxing/" target="_blank" rel="noopener">simonwillison.net</a></p>
+          </li>
+          <li class="item">
+            <p class="item-title"><span class="item-num">4.</span>Qoder 团队（阿里技术，泮圣伟）谈 Serverless Harness</p>
+            <p class="item-desc">他们说日任务量 3 个月从十万级涨到 2000 多万后，把 harness 做成无状态、沙箱按需拉起。会话启动 P99 低于 500 毫秒，沙箱成本降到常驻模式约 1%，同模型下任务评分高 15.7 分（均为原文口径）。</p>
+            <p class="item-link"><a href="https://r.slax.com/b/0c9b324b-34d3-4e9d-8d75-44fed6a67eb4" target="_blank" rel="noopener">r.slax.com</a></p>
+          </li>
+          <li class="item">
+            <p class="item-title"><span class="item-num">5.</span>Tom Rochette 评测 Agent Substrate 1.0：先看限制再上</p>
+            <p class="item-desc">2026-11-14 的独立技术评估：Substrate 值得试点，但文档里的限制公告没提——会话挂起时打开的数据库和 MCP 连接保不住、唤醒后要重建，沙箱里不支持 GPU 直通，目前也没有外部安全审计。要不要用，先按这几条对一遍自己的场景。</p>
+            <p class="item-link"><a href="https://tomrochette.com/agents/sandboxing/agent-substrate/" target="_blank" rel="noopener">tomrochette.com</a></p>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </body>
+</html>
